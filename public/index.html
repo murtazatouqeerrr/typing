@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Typing Battle - Multiplayer Race</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="join-screen" class="screen active">
+    <div class="container">
+      <h1>⚡ TYPING BATTLE</h1>
+      <p>Real-time Multiplayer Typing Race</p>
+      <div style="margin: 1.5rem 0;">
+        <button id="multiplayer-btn" class="mode-btn active">Multiplayer</button>
+        <button id="singleplayer-btn" class="mode-btn">Single Player</button>
+      </div>
+      <input type="text" id="room-code" placeholder="Enter room code (or leave blank)" maxlength="6">
+      <div style="margin: 1rem 0;">
+        <label style="color: #aaa; margin-right: 1rem;">
+          <input type="checkbox" id="private-room"> Private Room
+        </label>
+      </div>
+      <button id="join-btn">Join Battle</button>
+    </div>
+  </div>
+
+  <div id="waiting-screen" class="screen">
+    <div class="container">
+      <h2>Waiting for opponent...</h2>
+      <div class="spinner"></div>
+      <p id="room-display">Room: <span id="room-code-display"></span></p>
+    </div>
+  </div>
+
+  <div id="game-screen" class="screen">
+    <div class="countdown" id="countdown"></div>
+    
+    <div class="game-container" id="game-container">
+      <div class="player-panel">
+        <h3>YOU</h3>
+        <div class="stats">
+          <div class="stat">
+            <span class="label">WPM</span>
+            <span class="value" id="your-wpm">0</span>
+          </div>
+          <div class="stat">
+            <span class="label">Accuracy</span>
+            <span class="value" id="your-accuracy">100%</span>
+          </div>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="your-progress"></div>
+        </div>
+      </div>
+
+      <div class="vs" id="vs-label">VS</div>
+
+      <div class="player-panel" id="opponent-panel">
+        <h3>OPPONENT</h3>
+        <div class="stats">
+          <div class="stat">
+            <span class="label">WPM</span>
+            <span class="value" id="opp-wpm">0</span>
+          </div>
+          <div class="stat">
+            <span class="label">Accuracy</span>
+            <span class="value" id="opp-accuracy">100%</span>
+          </div>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="opp-progress"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-display">
+      <div id="text-container"></div>
+      <div id="opponent-cursor" class="opponent-cursor"></div>
+    </div>
+
+    <input type="text" id="typing-input" placeholder="Start typing..." autocomplete="off">
+  </div>
+
+  <div id="result-screen" class="screen">
+    <div class="result-popup">
+      <h2 id="result-title">You Won! 🎉</h2>
+      <div class="result-stats">
+        <div class="result-stat">
+          <span class="label">Your WPM</span>
+          <span class="value" id="final-your-wpm">0</span>
+        </div>
+        <div class="result-stat">
+          <span class="label">Your Accuracy</span>
+          <span class="value" id="final-your-accuracy">100%</span>
+        </div>
+        <div id="opponent-stats" style="display: none;">
+          <div class="result-stat">
+            <span class="label">Opponent WPM</span>
+            <span class="value" id="final-opp-wpm">0</span>
+          </div>
+          <div class="result-stat">
+            <span class="label">Opponent Accuracy</span>
+            <span class="value" id="final-opp-accuracy">100%</span>
+          </div>
+        </div>
+      </div>
+      <button id="rematch-btn">Rematch</button>
+      <button id="exit-btn">Exit</button>
+    </div>
+  </div>
+
+  <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
